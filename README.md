@@ -39,7 +39,7 @@ comparisons).
 
 ## Installation
 
-Python 3.9 or newer with NumPy, SciPy and Matplotlib:
+Python 3.10 or newer with NumPy, SciPy and Matplotlib:
 
 ```bash
 git clone https://github.com/AustinWoooo/MieDipole-Normalized.git
@@ -47,7 +47,8 @@ cd MieDipole-Normalized
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.12, NumPy 2.4, SciPy 1.18 and Matplotlib 3.11.
+Tested with Python 3.10 (NumPy 1.21, SciPy 1.8, Matplotlib 3.5) and Python 3.12 (NumPy 2.5,
+SciPy 1.18, Matplotlib 3.11).
 
 ## Usage
 
@@ -87,9 +88,12 @@ of the main quantity (EF, Purcell, Im G or the field-intensity map).
 
 ### From Python or a notebook
 
+Run from the repository folder (the relative paths below are taken from the current
+directory; elsewhere, give full paths):
+
 ```python
 import sys; sys.path.insert(0, "/path/to/MieDipole-Normalized")
-from Functions import run, run_settings, save_result, PlotResults
+from Functions import run, run_settings, save_result, PlotResults, ReadSettings
 
 result = run("InputFiles/Demo_WavelengthMode_CF_sphere.json")
 result["outputs"]["EF"]          # also result["Settings"], result["warnings"]
@@ -98,7 +102,15 @@ save_result(result, "Results", "my_run")
 PlotResults("Results/my_run.npz", quantity="CF", log=True)
 ```
 
-`run_settings(Settings)` runs a `Settings` dict built in Python, without a JSON file.
+To change settings in Python without editing the JSON file, read it with `ReadSettings`
+(which also loads the ε(λ) data and sets up the wavelengths), change `Settings`, and pass it
+to `run_settings`:
+
+```python
+Settings = ReadSettings("InputFiles/Demo_WavelengthMode_CF_sphere.json")["Settings"]
+Settings["nmax"] = 150
+result = run_settings(Settings)
+```
 
 ## Input files
 
