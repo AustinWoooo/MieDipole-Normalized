@@ -1,0 +1,39 @@
+{
+  "Settings": {
+    "ModeName": "wavelength",
+    "Quantity": "CF",
+    "DPos": {
+      "Cart": [-6.5e-8, 0, 0]
+    },
+    "APos": {
+      "Cart": [6.5e-8, 0, 0]
+    },
+    "DOri": {
+      "Cart": [1, 0, 0]
+    },
+    "AOri": {
+      "Cart": [1, 0, 0]
+    },
+    "nmax": 70,
+    "BC": "sphere",
+    "rbc": 6e-8,
+    "Dpstrength": 1
+  },
+  "tmp_set": {
+    "mode": "Auto",
+    "lambda_s": 3e-7,
+    "lambda_e": 7e-7,
+    "epsi0": 1,
+    "epsi1": "./InputFiles/DielectricFunctions/Ag_JPCL.csv"
+  },
+  "fplot": {
+    "colorstyle": "-b",
+    "range": [null, null, null, null],
+    "yscale": "log",
+    "xlabel": "$\\mathrm{Wavenumber}~(\\mathrm{cm}^{-1})$",
+    "ylabel": "$\\mathrm{Coupling~Factor},~F~(\\mathrm{cm}^{-6})$",
+    "subaxis": 1,
+    "subrange": [null, null, null, null],
+    "subxlabel": "$\\mathrm{Wavelength}~(\\mathrm{nm})$"
+  }
+}
