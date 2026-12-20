@@ -18,7 +18,8 @@ This is a translation of the MATLAB code at
   can be read side by side.
 * One change: the Mie series is evaluated with the **normalized** Bessel functions, Mie
   coefficients and vector spherical wave functions of
-  M. Majic and E. C. Le Ru, *Appl. Opt.* **59**, 1293 (2020).
+  M. Majic and E. C. Le Ru, *Appl. Opt.* **59**, 1293 (2020)
+  ([doi:10.1364/AO.379694](https://doi.org/10.1364/AO.379694)).
   The original formulation multiplies numbers as large as 10³⁰⁰ by numbers as small as
   10⁻³⁰⁰, so at high multipole order n the Mie coefficients underflow to 0 (around
   `nmax` = 85–120 in practice) and a dipole close to the surface (gap ≈ 1–2 nm) cannot be
@@ -261,3 +262,10 @@ and, for the normalized formulation:
 
 > Matt Majic and Eric C. Le Ru, "Numerically stable formulation of Mie theory for an
 > emitter close to a sphere", *Appl. Opt.* **59**, 1293 (2020).
+> [doi:10.1364/AO.379694](https://doi.org/10.1364/AO.379694)
+
+The normalized spherical Bessel functions used there go back to:
+
+> D. M. O'Brien, "Spherical Bessel functions of large order",
+> *J. Comput. Phys.* **36**, 128–132 (1980).
+> [doi:10.1016/0021-9991(80)90177-1](https://doi.org/10.1016/0021-9991(80)90177-1)
